@@ -19,13 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/atom+xml" title="CoMons — nouvelles" href="flux.xml">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=29">
+<link rel="stylesheet" href="style.css?v=30">
 </head>
-<body data-gabarit="planche">
+<body data-gabarit="planche" data-page="tdb-terrain">
 <a class="evitement" href="#contenu">Aller au contenu</a>
 <div class="bandeau">
   <div class="bandeau-contenu">
-    <p class="titre"><a href="index.html">CoMons</a></p>
+    <p class="titre"><a href="index.html"><svg class="signe" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M13 5H5v22h22V5h-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/><circle cx="21" cy="17" r="3.4" fill="var(--ici)"/></svg>CoMons</a></p>
     <p class="sous-titre">Collectif du Mons, Vitrac-sur-Montane (Corrèze)</p>
     <nav aria-label="Navigation principale">
       <ul>
@@ -236,7 +236,7 @@
   </div>
 </footer>
 
-<script src="tdb.js?v=29"></script>
+<script src="tdb.js?v=30"></script>
 <script>
 const CARDINAUX = ["nord", "nord-est", "est", "sud-est", "sud", "sud-ouest", "ouest", "nord-ouest"];
 const cardinal = (deg) => CARDINAUX[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
@@ -351,7 +351,7 @@ function legende(items) {
     " · " + d.source + " · Licence Ouverte 2.0.";
 })();
 </script>
-<script src="site.js?v=29"></script>
-<script src="partage.js?v=29"></script>
+<script src="site.js?v=30"></script>
+<script src="partage.js?v=30"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* Domaine du Mons — feuille unique. Aucune dépendance, aucune police distante. */
+/* CoMons — feuille unique. Charte « Le Relevé » (13/11/2026, choisie le 03/12/2026). Aucune dépendance, aucune police distante. */
 
 /* ------------------------------------------------------------------ tokens
    Une valeur écrite deux fois est une décision prise deux fois. Tout ce qui
@@ -7,16 +7,19 @@
 :root {
   /* substrat */
   --papier:  #ffffff;   /* fond de page */
-  --surface: #f6f5f0;   /* fond de bloc : condensé, fiche, note */
-  --encre:   #1a1915;   /* texte courant — 17,6:1, AAA */
-  --douce:   #5b5749;   /* texte secondaire — 7,2:1, AAA */
-  --filet:   #d8d4c7;   /* séparateur décoratif, hors critère de contraste */
-  --bord:    #7d7768;   /* limite VISIBLE d'un contrôle — 4,5:1, seuil 3:1 */
-  --grille:  #ebe8df;   /* quadrillage de graphe */
+  --surface: #f2f5f7;   /* fond de bloc : condensé, fiche, note — un gris de calque, pas un crème */
+  --encre:   #131b23;   /* texte courant — 17,4:1 / 15,9:1, AAA */
+  --douce:   #4a5662;   /* texte secondaire — 7,5:1 / 6,9:1, AAA */
+  --filet:   #d3dae0;   /* séparateur décoratif, hors critère de contraste */
+  --bord:    #6c7783;   /* limite VISIBLE d'un contrôle — 4,6:1 / 4,2:1, seuil 3:1 */
+  --grille:  #e8ecf0;   /* quadrillage de graphe */
 
-  /* accent — un seul, identitaire */
-  --accent:      #5c6b4a;   /* 5,7:1 */
-  --accent-fort: #4a5a3a;   /* 7,5:1, AAA — dès qu'un accent porte du texte */
+  /* accent — un seul, identitaire : le bleu de Prusse des plans et de
+     l'hydrographie. Hors de toute famille de statut (l'olive d'avant était
+     de la famille du calme). Sur une carte, jamais une famille de points :
+     il voisine le bleu d'Okabe & Ito. */
+  --accent:      #1d4e74;   /* 8,8:1 / 8,0:1 — blanc dessus : 8,8:1 */
+  --accent-fort: #163d5c;   /* 11,3:1 / 10,3:1 */
 
   /* statuts — jamais sans le mot écrit à côté, jamais de changement de
      famille chromatique entre les deux thèmes */
@@ -29,23 +32,34 @@
      de la sémantique d'alerte ne doit pas déplacer le lieu sur la carte */
   --ici: #b23a0c;
 
-  --trace: #5c6b4a;     /* courbes de graphe */
+  --trace: #1d4e74;     /* courbes de graphe */
 
   --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua",
            "Noto Serif", "Liberation Serif", "Times New Roman", serif;
+  /* Trois voix, toutes des polices système : le sérif porte le texte, le
+     grotesque porte la structure (titres, marque, navigation), le mono porte
+     la mesure (dates, cotes, sources, états, libellés). Le mono remplace
+     l'italique, qui servait de code de métadonnée partout. */
+  --sans:  "Helvetica Neue", "Segoe UI", Roboto, "Noto Sans", "Liberation Sans",
+           Arial, sans-serif;
+  --mono:  ui-monospace, "SF Mono", "Cascadia Mono", "DejaVu Sans Mono",
+           "Noto Sans Mono", Menlo, Consolas, monospace;
+  --titres: var(--sans);
 
-  /* échelle typographique — 7 crans, ratio 1,125 */
-  --t-xs:      0.79rem;   /* légendes, sources, horodatage, en-têtes */
-  --t-s:       0.889rem;  /* tableaux, nav, pied, notes */
+  /* échelle typographique — ratio 1,2. Le corps reste sobre (D-0007) ; le
+     saut se fait en tête de hiérarchie, pour que le titre de page domine. */
+  --t-xs:      0.8125rem; /* légendes, sources, horodatage, en-têtes */
+  --t-s:       0.875rem;  /* tableaux, nav, pied, notes */
   --t-m:       1rem;      /* corps — plancher absolu pour du texte suivi */
-  --t-l:       1.125rem;  /* chapeau, h3 */
-  --t-xl:      1.266rem;  /* h2 */
-  --t-xxl:     1.424rem;  /* h1 */
-  --t-chiffre: 1.602rem;  /* .tuile .valeur */
+  --t-l:       1.2rem;    /* chapeau, h3 */
+  --t-xl:      1.44rem;   /* h2 */
+  --t-xxl:     1.728rem;  /* h1 */
+  --t-display: clamp(1.728rem, 1.2rem + 2.4vw, 2.488rem);  /* h1 de l'accueil */
+  --t-chiffre: 2.074rem;  /* .tuile .valeur, en mono tabulaire */
 
   /* échelle d'espacement — base 4 px */
   --e-1: .25rem;  --e-2: .5rem;  --e-3: .75rem;  --e-4: 1rem;
-  --e-5: 1.5rem;  --e-6: 2rem;   --e-7: 3rem;
+  --e-5: 1.5rem;  --e-6: 2rem;   --e-7: 3rem;   --e-8: 4.5rem;
 
   /* mesures */
   --mesure-texte: 34rem;   /* ~64 signes en Georgia 16 px */
@@ -57,21 +71,20 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --papier:  #14130e;
-    --surface: #1c1a14;
-    --encre:   #e8e2d2;   /* 14,4:1, AAA */
-    --douce:   #a8a18c;   /* 7,2:1, AAA — était #9d9682 à 6,3:1 */
-    --filet:   #3a352a;
-    --bord:    #7a7463;   /* 4,0:1 sur papier, 3,7:1 sur surface — #6b6555
-                             tombait pile sur 3,00:1, sans marge */
-    --grille:  #282419;
-    --accent:      #9cb388;
-    --accent-fort: #9cb388;
+    --papier:  #0e1318;
+    --surface: #151c23;
+    --encre:   #e3e8ed;   /* 15,1:1 / 13,9:1, AAA */
+    --douce:   #9eaab6;   /* 7,9:1 / 7,3:1, AAA */
+    --filet:   #2a343d;
+    --bord:    #76818d;   /* 4,7:1 / 4,3:1 */
+    --grille:  #1d252c;
+    --accent:      #86b6dd;   /* 8,7:1 / 8,0:1 */
+    --accent-fort: #a9cbe8;   /* 11,0:1 / 10,1:1 */
     --calme:     #3fbc92;
     --vigilance: #d2a83a;
     --alerte:    #f0824e;   /* orange, comme en clair — c'était un rose */
     --ici:       #f0824e;
-    --trace: #9cb388;
+    --trace: #86b6dd;
   }
 }
 * { box-sizing: border-box; }
@@ -119,11 +132,13 @@ main { padding: 0 var(--e-4) var(--e-4); }
   padding: var(--e-2) var(--e-4) var(--e-2);
 }
 
-.titre { font-size: var(--t-l); font-weight: 600; margin: 0; letter-spacing: -.005em; white-space: nowrap; }
+.titre { font: 600 var(--t-l)/1 var(--titres); margin: 0; letter-spacing: -.01em; white-space: nowrap; }
+.titre a { display: inline-flex; align-items: center; gap: .45em; min-height: 1.5rem; }
+.titre .signe { width: 1.25em; height: 1.25em; flex: none; }
 .titre a { text-decoration: none; color: inherit; }
-.sous-titre { margin: 0; font-size: var(--t-xs); font-style: italic; color: var(--douce); }
+.sous-titre { margin: 0; font: var(--t-xs)/1.3 var(--mono); color: var(--douce); }
 
-nav { margin-left: auto; font-size: var(--t-s); }
+nav { margin-left: auto; font-size: var(--t-s); font-family: var(--sans); }
 /* sans flex-wrap, les six entrées tiennent sur une ligne de 403 px et
    débordent de 29 px sur un téléphone de 390 — mesuré au rendu */
 nav > ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap;
@@ -162,8 +177,7 @@ nav .chevron:hover, nav .chevron[aria-expanded="true"] { opacity: 1; border-bott
 .sous-menu a:hover { background: var(--surface); border: 0; }
 .sous-menu hr { border: 0; border-top: 1px solid var(--filet); margin: var(--e-1) 0; }
 .sous-menu .groupe {
-  padding: var(--e-2) var(--e-3) var(--e-1); font-size: var(--t-xs); letter-spacing: .04em;
-  text-transform: uppercase; color: var(--douce);
+  padding: var(--e-2) var(--e-3) var(--e-1); font: var(--t-xs)/1.3 var(--mono); color: var(--douce);
 }
 .sous-menu .groupe:first-child { padding-top: var(--e-1); }
 
@@ -181,12 +195,13 @@ main { padding-top: var(--e-5); }
 
 /* h2 était à la taille exacte du chapeau : un titre de section ne se
    distinguait de son propre chapeau par rien */
+h1, h2, h3, h4 { font-family: var(--titres); text-wrap: balance; }
 h2 {
-  font-size: var(--t-xl); line-height: 1.25; font-weight: 600;
+  font-size: var(--t-xl); line-height: 1.15; font-weight: 600; letter-spacing: -.01em;
   margin: var(--e-6) 0 var(--e-2);
 }
 h2 + p, h2 + div, h2 + ul { margin-top: 0; }
-h3 { font-size: var(--t-l); line-height: 1.3; font-weight: 600; margin: var(--e-5) 0 var(--e-2); }
+h3 { font-size: var(--t-l); line-height: 1.2; font-weight: 600; margin: var(--e-5) 0 var(--e-2); }
 /* un titre n'est jamais plus petit que le texte qu'il titre : h4 gagne en
    graisse ce qu'il ne prend plus en taille */
 h4 { font-size: var(--t-m); line-height: 1.35; font-weight: 700; margin: var(--e-4) 0 var(--e-2); }
@@ -252,7 +267,7 @@ figcaption { font-size: var(--t-s); color: var(--douce); margin-top: var(--e-1);
   font-size: var(--t-m);
 }
 .note p:last-child { margin-bottom: 0; }
-.note .etiquette { display: block; font-size: var(--t-xs); font-style: italic; color: var(--douce); margin-bottom: var(--e-1); }
+.note .etiquette { display: block; font-size: var(--t-xs); font-family: var(--mono); font-style: normal; color: var(--douce); margin-bottom: var(--e-1); }
 
 /* ------------------------------------------------------- listes d'états */
 
@@ -262,14 +277,14 @@ figcaption { font-size: var(--t-s); color: var(--douce); margin-top: var(--e-1);
   padding: var(--e-2) 0; border-top: 1px solid var(--filet); margin: 0;
 }
 .etats li:last-child { border-bottom: 1px solid var(--filet); }
-.etat { font-size: var(--t-xs); font-style: italic; color: var(--douce); padding-top: var(--e-1); }
+.etat { font-size: var(--t-xs); font-family: var(--mono); font-style: normal; color: var(--douce); padding-top: var(--e-1); }
 @media (max-width: 30rem) { .etats li { grid-template-columns: 1fr; } .etat { padding-top: 0; } }
 
 /* ------------------------------------------------------------- les tuiles */
 
 .tuiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1px; margin: var(--e-4) 0 var(--e-5); }
 .tuile { background: var(--papier); padding: var(--e-3) var(--e-3) var(--e-3); box-shadow: 0 0 0 1px var(--filet); }
-.tuile .libelle { margin: 0 0 var(--e-1); font-size: var(--t-xs); font-style: italic; color: var(--douce); }
+.tuile .libelle { margin: 0 0 var(--e-1); font-size: var(--t-xs); font-family: var(--mono); font-style: normal; color: var(--douce); }
 .tuile .valeur { margin: 0 0 var(--e-1); font-size: var(--t-chiffre); line-height: 1.05; font-variant-numeric: tabular-nums; }
 .tuile .valeur .unite { font-size: var(--t-xs); color: var(--douce); font-variant-numeric: normal; }
 .tuile .detail { margin: 0; font-size: var(--t-xs); color: var(--douce); }
@@ -290,7 +305,7 @@ figcaption { font-size: var(--t-s); color: var(--douce); margin-top: var(--e-1);
 .graphe svg { display: block; width: 100%; height: auto; overflow: visible; }
 
 .grille-ligne { stroke: var(--grille); stroke-width: 1; }
-.axe-texte { fill: var(--douce); font-size: 11px; font-family: var(--serif); }
+.axe-texte { fill: var(--douce); font-size: 11px; font-family: var(--mono); }
 .trace-ligne { fill: none; stroke: var(--trace); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 .trace-bande { fill: var(--trace); opacity: .15; }
 .trace-barre { fill: var(--trace); }
@@ -357,7 +372,8 @@ footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: w
    le plancher de 24 px s'y applique aussi */
 footer ul a { display: inline-flex; align-items: center; min-height: 1.5rem; }
 
-h1 { font-size: var(--t-xxl); line-height: 1.2; font-weight: 600; margin: 0 0 var(--e-3); letter-spacing: -.008em; }
+h1 { font-size: var(--t-xxl); line-height: 1.15; font-weight: 600; margin: 0 0 var(--e-3); letter-spacing: -.01em; }
+[data-page="index"] h1 { font-size: var(--t-display); }
 h1 + .chapeau { margin-top: -.25rem; }
 
 /* ------------------------------------------------------------- les cartes */
@@ -602,7 +618,7 @@ nav .rubrique-courante > a { border-bottom: 1.5px solid var(--accent); }
 /* ------------------------------------------------------------ le rail */
 .rail { font-size: var(--t-s); margin: 0 0 var(--e-5); }
 .sommaire { border-top: 1px solid var(--filet); padding-top: var(--e-2); }
-.sommaire-titre { font-size: var(--t-xs); color: var(--douce); margin: 0 0 var(--e-1); font-style: italic; }
+.sommaire-titre { font-size: var(--t-xs); color: var(--douce); margin: 0 0 var(--e-1); font-family: var(--mono); font-style: normal; }
 .sommaire ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--e-4); }
 .sommaire li { margin: 0; }
 .sommaire a { display: inline-flex; align-items: center; min-height: 1.5rem; text-decoration: none;
@@ -610,7 +626,7 @@ nav .rubrique-courante > a { border-bottom: 1.5px solid var(--accent); }
 .sommaire a:hover, .sommaire a[aria-current="true"] { border-bottom-color: var(--accent); color: var(--accent-fort); }
 
 .a-emporter { margin-top: var(--e-4); padding: var(--e-3); background: var(--surface); }
-.a-emporter-titre { font-size: var(--t-xs); font-style: italic; color: var(--douce); margin: 0 0 var(--e-1); }
+.a-emporter-titre { font-size: var(--t-xs); font-family: var(--mono); font-style: normal; color: var(--douce); margin: 0 0 var(--e-1); }
 .a-emporter ul { list-style: none; padding: 0; margin: 0 0 var(--e-2); }
 .a-emporter li { margin: 0; }
 .a-emporter li a { display: inline-flex; min-height: 1.5rem; align-items: center; }
@@ -649,8 +665,8 @@ nav .rubrique-courante > a { border-bottom: 1.5px solid var(--accent); }
             padding: var(--e-4); text-decoration: none; }
 .portes a:hover { background: var(--surface); }
 .portes a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .14em; }
-.porte-sur { font-size: var(--t-xs); font-style: italic; color: var(--douce); }
-.portes strong { font-size: var(--t-l); font-weight: 600; }
+.porte-sur { font-size: var(--t-xs); font-family: var(--mono); font-style: normal; color: var(--douce); }
+.portes strong { font: 600 var(--t-l)/1.2 var(--titres); letter-spacing: -.01em; }
 .porte-dit { font-size: var(--t-s); color: var(--douce); line-height: 1.45; }
 
 .nouvelles { list-style: none; padding: 0; margin: var(--e-3) 0; }
@@ -663,7 +679,7 @@ nav .rubrique-courante > a { border-bottom: 1.5px solid var(--accent); }
 /* --------------------------------------------------- le portail */
 .vedette { margin: var(--e-5) 0; padding: var(--e-4) var(--e-5); background: var(--surface);
            box-shadow: inset 3px 0 0 var(--accent); }
-.vedette-sur { font-size: var(--t-xs); font-style: italic; color: var(--douce); margin: 0 0 var(--e-1); }
+.vedette-sur { font-size: var(--t-xs); font-family: var(--mono); font-style: normal; color: var(--douce); margin: 0 0 var(--e-1); }
 .vedette h2 { margin: 0 0 var(--e-2); }
 .vedette h2 a { text-decoration: none; }
 .vedette p:last-child { margin-bottom: 0; }
@@ -675,7 +691,7 @@ h1 .code { display: block; font-size: var(--t-m); font-weight: 600; margin-botto
 .cartouche { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
              margin: 0 0 var(--e-5); border-top: 1px solid var(--filet); border-left: 1px solid var(--filet); }
 .cartouche div { padding: var(--e-2) var(--e-3); border-right: 1px solid var(--filet); border-bottom: 1px solid var(--filet); }
-.cartouche dt { font-size: var(--t-xs); font-style: italic; color: var(--douce); }
+.cartouche dt { font-size: var(--t-xs); font-family: var(--mono); font-style: normal; color: var(--douce); }
 .cartouche dd { margin: 0; font-size: var(--t-s); }
 [data-gabarit="fiche"] .corps-page blockquote {
   margin: var(--e-4) 0; padding: var(--e-3) var(--e-4); font-size: var(--t-l); line-height: 1.4;
@@ -689,11 +705,11 @@ h1 .code { display: block; font-size: var(--t-m); font-weight: 600; margin-botto
                                    box-shadow: inset 3px 0 0 var(--vigilance); background: var(--surface); }
 .sec:has(> .h-contreindications) h2 { margin-top: var(--e-3); }
 .sec:has(> .h-verification) { padding: var(--e-1) var(--e-4) var(--e-2); box-shadow: inset 3px 0 0 var(--calme); }
-.gabarit-texte { font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: .8rem;
+.gabarit-texte { font-family: var(--mono); font-size: .8rem;
                  line-height: 1.5; background: var(--surface); padding: var(--e-3); overflow-x: auto;
                  box-shadow: 0 0 0 1px var(--filet); }
 .renvoi-absent { color: var(--douce); }
-code { font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: .86em; }
+code { font-family: var(--mono); font-size: .86em; }
 
 /* ------------------------------------------------ la page Relayer */
 .extrait { display: grid; grid-template-columns: 1fr; gap: var(--e-3); padding: var(--e-4) 0;

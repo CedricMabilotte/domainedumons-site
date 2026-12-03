@@ -45,7 +45,7 @@ NOM = "CoMons"
 # Le numéro de version des ressources, en un seul endroit. À incrémenter dès
 # que style.css, site.js, tdb.js ou partage.js changent : sinon un visiteur
 # déjà venu garde l'ancienne feuille et voit une page à moitié neuve.
-VERSION = 29
+VERSION = 30
 VERSIONNES = ("style.css", "site.js", "tdb.js", "partage.js", "edition.css",
               "visuels.css", "vendor/carto-socle.js", "vendor/carto-socle.css",
               "vendor/leaflet.css", "vendor/leaflet.js",
@@ -364,9 +364,9 @@ def tete(page, meta, gabarit):
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 {liens}<link rel="stylesheet" href="style.css">
 </head>
-<body data-gabarit="{g}">
+<body data-gabarit="{g}" data-page="{pg}">
 <a class="evitement" href="#contenu">Aller au contenu</a>
-""".format(t=e(t_complet), d=e(desc), u=e(url), ti=e(titre), img=e(image),
+""".format(t=e(t_complet), d=e(desc), u=e(url), ti=e("CoMons : Collectif du Mons" if page == "index.html" else titre), img=e(image), pg=e(page[:-5]),
            alt=e("%s — %s" % (titre, NOM)), g=gabarit, liens=liens,
            ogt="article" if page.startswith("grain-") else "website")
 
@@ -399,7 +399,7 @@ def navigation(page):
                     "« %s »" % libelle, cle, "\n".join(sous)))
     return """<div class="bandeau">
   <div class="bandeau-contenu">
-    <p class="titre"><a href="index.html">CoMons</a></p>
+    <p class="titre"><a href="index.html"><svg class="signe" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M13 5H5v22h22V5h-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/><circle cx="21" cy="17" r="3.4" fill="var(--ici)"/></svg>CoMons</a></p>
     <p class="sous-titre">Collectif du Mons, Vitrac-sur-Montane (Corrèze)</p>
     <nav aria-label="Navigation principale">
       <ul>
